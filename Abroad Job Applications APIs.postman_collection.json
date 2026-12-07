@@ -1,0 +1,1638 @@
+{
+  "info": {
+    "_postman_id": "7322841b-e4a8-4b46-9095-b8fea25734a1",
+    "name": "Abroad Job Applications APIs",
+    "description": "Generated from AbroadJobApplicationController. Configure collection variables. Sample DTO fields are placeholders; replace them with actual DTO properties.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54335742",
+    "_collection_link": "https://go.postman.co/collection/54335742-7322841b-e4a8-4b46-9095-b8fea25734a1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Public APIs",
+      "item": [
+        {
+          "name": "Apply for Job",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "application",
+                  "value": "{\n  \"jobId\": 3,\n  \"applicantName\": \"Priya Kulkarni\",\n  \"email\": \"priya.kulkarni88@example.com\",\n  \"phone\": \"+919123456780\",\n  \"coverLetter\": \"With strong problem-solving skills and hands-on project experience, I look forward to contributing to your organization.\"\n}",
+                  "type": "text",
+                  "contentType": "application/json"
+                },
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "src": [
+                    "",
+                    "/C:/Users/Raj/Downloads/Invoice_2895590861.pdf"
+                  ],
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/job-applications/apply",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "job-applications",
+                "apply"
+              ]
+            },
+            "description": "Multipart request. Replace sample application JSON properties with the actual AbroadJobApplicationRequestDTO fields and attach a resume."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin - Job Applications",
+      "item": [
+        {
+          "name": "Get All Applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/job-applications/admin?page=0&size=10&role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "job-applications",
+                "admin"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Application by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/job-applications/admin/{{applicationId}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "job-applications",
+                "admin",
+                "{{applicationId}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/job-applications/admin/{{applicationId}}/status?status=PENDING&remark={{remark}}&role={{role}}&email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "job-applications",
+                "admin",
+                "{{applicationId}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                },
+                {
+                  "key": "remark",
+                  "value": "{{remark}}"
+                },
+                {
+                  "key": "role",
+                  "value": "{{role}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deactivate Application",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/job-applications/admin/{{applicationId}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "job-applications",
+                "admin",
+                "{{applicationId}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Applications",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"jobId\": 8\r\n    // \"status\": \"PROCESS_1\"\r\n    // \"applicantEmail\": \"padam3005@gmail.com\"\r\n    // \"applicantName\": \"KOLSULkar\"\r\n    // \"phone\": \"+918329539522\"\r\n    \"countryId\": 12\r\n    // \"sectorId\": ,\r\n    // \"appliedFrom\": ,\r\n    // \"appliedTo\": \r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/job-applications/admin/search?page=0&size=10&sort=appliedAt,desc&role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "job-applications",
+                "admin",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "appliedAt,desc"
+                },
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            },
+            "description": "Controller uses @RequestPart on a GET endpoint. This collection sends filterDTO as multipart form-data. Consider POST with @RequestBody or GET with query parameters for a more conventional search API."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin - Dashboard",
+      "item": [
+        {
+          "name": "Get Active Application Status Counts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/job-applications/admin/status-count?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "job-applications",
+                "admin",
+                "status-count"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            },
+            "description": "Returns total active applications and counts for each JobApplicationStatus enum value."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Abroad Plan",
+      "item": [
+        {
+          "name": "Create Abroad Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 101,\r\n    \"planName\": \"Global Explorer Pro\",\r\n    \"mrp\": 199.99,\r\n    \"validity\": 30,\r\n    \"price\": 149.99,\r\n    \"discount\": 25.0,\r\n    \"additionalFeatures\": [\r\n        {\r\n            \"name\": \"International Roaming\",\r\n            \"enabled\": true\r\n        },\r\n        {\r\n            \"name\": \"5G High-Speed Data\",\r\n            \"enabled\": true\r\n        },\r\n        {\r\n            \"name\": \"Free Airport Lounge Access\",\r\n            \"enabled\": false\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/createAbroadPlan?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "createAbroadPlan"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            },
+            "description": "Replace {} with the fields required by PlanDTO."
+          },
+          "response": []
+        },
+        {
+          "name": "RenewSubscriptionHistory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"instituteEmail\": \"mangeshinde14@gmail.com\",\r\n  \"planId\": 3,\r\n  \"transactionId\": \"TXN_9876543211\",\r\n  \"amount\": 100.0,\r\n  \"paymentMode\": \"UPI\",\r\n  \"validity\": 365,\r\n  \"gstPercent\": 18,\r\n  \"discountPer\": 10.5,\r\n  \"createdByAdmin\": true,\r\n  \"gstAmount\": 1800.0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/renewClientLayerSubscription",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "renewClientLayerSubscription"
+              ]
+            },
+            "description": "Replace {} with the fields required by PlanDTO."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Abroad Plan By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getAbroadPlanById/:id?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getAbroadPlanById",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Abroad Plans",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getAllAbroadPlans",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getAllAbroadPlans"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Abroad Plan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 3,\r\n    \"planName\": \"Global Explorer Pro\",\r\n    \"mrp\": 199.99,\r\n    \"validity\": 30,\r\n    \"price\": 99.99,\r\n    \"discount\": 75.0,\r\n    \"additionalFeatures\": [\r\n        {\r\n            \"name\": \"5G High-Speed Data\",\r\n            \"enabled\": true\r\n        },\r\n        {\r\n            \"name\": \"Unlimited-pack\",\r\n            \"enabled\": false\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/updateAbroadPlan/:id?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "updateAbroadPlan",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Replace {} with the fields required by PlanDTO."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Abroad Plan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/deleteAbroadPlan/:id?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "deleteAbroadPlan",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Abroad Plan By Name",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getAbroadPlanByName?planName={{planName}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getAbroadPlanByName"
+              ],
+              "query": [
+                {
+                  "key": "planName",
+                  "value": "{{planName}}",
+                  "description": "Plan name to search"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Plan Data",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getAbroadPlan/{{planId}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getAbroadPlan",
+                "{{planId}}"
+              ],
+              "variable": [
+                {
+                  "key": "planId",
+                  "value": "1",
+                  "description": "planId path parameter"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Additional Features To Abroad Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"planId\": 3,\r\n  \"featureEnableMap\": {\r\n    \"1\": true,\r\n    \"2\": true\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/assignAdditionalFeatureToAbroadPlan?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "assignAdditionalFeatureToAbroadPlan"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            },
+            "description": "Replace {} with AssignFeatureRequest fields."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Selected Feature Status",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/updateAdditionalFeatureToAbroadPlan",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "updateAdditionalFeatureToAbroadPlan"
+              ]
+            },
+            "description": "Replace {} with AssignFeatureRequest fields."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Plan Additional Features",
+      "item": [
+        {
+          "name": "Assign Additional Features To Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"planId\": 1,\r\n  \"featureEnableMap\": {\r\n    \"1\": true\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/assignAdditionalFeatureToPlan",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "assignAdditionalFeatureToPlan"
+              ]
+            },
+            "description": "Replace {} with PlanAdditionalFeatureAssignDTO fields."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Additional Features By Plan ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getAdditionalFeatureByPlanId/:planId",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getAdditionalFeatureByPlanId",
+                ":planId"
+              ],
+              "variable": [
+                {
+                  "key": "planId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Additional Feature Value",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/updateAdditionalFeatureValue/:id?planId=1&featureId=1&enabled=false",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "updateAdditionalFeatureValue",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "planId",
+                  "value": "1"
+                },
+                {
+                  "key": "featureId",
+                  "value": "1",
+                  "description": "Feature ID"
+                },
+                {
+                  "key": "enabled",
+                  "value": "false",
+                  "description": "Whether the feature is enabled"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "The controller declares an id path variable, although the method does not use it."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Additional Feature Value",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/deleteAdditionalFeatureValue/{{id}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "deleteAdditionalFeatureValue",
+                "{{id}}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "id path parameter"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Additional Layer Features",
+      "item": [
+        {
+          "name": "Create Additional Layer Feature",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"id\": 1,\r\n    \"name\": \"5G High-Speed Data\",   \r\n    \"enabled\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/additionalLayerFeature",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "additionalLayerFeature"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Layer Additional Feature By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getLayerAddFeature/:id",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getLayerAddFeature",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Layer Additional Features",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getAllLayerAddFeature",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getAllLayerAddFeature"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Layer Additional Feature",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    // \"id\": 1,\r\n    \"name\": \"5G High-Speed Data\",   \r\n    \"enabled\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/updateLayerAddFeature/:id?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "updateLayerAddFeature",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Layer Additional Feature",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/deleteLayerAddFeature/{{id}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "deleteLayerAddFeature",
+                "{{id}}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Feature ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Form-Submission",
+      "item": [
+        {
+          "name": "Create Form Submission",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 173,\r\n    \"formType\": \"COUNSELLING\",\r\n    \"name\": \"Siddhesh Swadhin Khatavkar\",\r\n    \"email\": \"sidkhatavkar607@gmail.com\",\r\n    \"phoneNumber\": \"07823724576\",\r\n    \"continentId\": 1,\r\n    \"continentName\": \"Europe\",\r\n    \"courseId\": 13,\r\n    \"courseName\": \"BBA\",\r\n    \"status\": \"NEW\",\r\n    \"visitPurpose\": \"JOB\",\r\n    \"createdByEmail\": null,\r\n    \"role\": null,\r\n    \"branchCode\": null\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/form-submission",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "form-submission"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Form Submissions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/form-submission",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "form-submission"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Form Submissions By Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/form-submission",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "form-submission"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Form Submission By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/form-submission/{{submissionId}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "form-submission",
+                "{{submissionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Form Submission",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/form-submission/{{submissionId}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "form-submission",
+                "{{submissionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Form Submission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/form-submission/{{submissionId}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "form-submission",
+                "{{submissionId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Collar Type",
+      "item": [
+        {
+          "name": "Create Job Collar Type",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Pink Collar\",\r\n  \"isActive\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/admin/job-settings/job-collar-type?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "job-settings",
+                "job-collar-type"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Job Collar Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/admin/job-settings/job-collar-type?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "job-settings",
+                "job-collar-type"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Job Collar Type By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/admin/job-settings/job-collar-type/{{jobCollarTypeId}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "job-settings",
+                "job-collar-type",
+                "{{jobCollarTypeId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Job Collar Type",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/admin/job-settings/job-collar-type/{{jobCollarTypeId}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "job-settings",
+                "job-collar-type",
+                "{{jobCollarTypeId}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Job Collar Type",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/admin/job-settings/job-collar-type/{{jobCollarTypeId}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "job-settings",
+                "job-collar-type",
+                "{{jobCollarTypeId}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Job Management",
+      "item": [
+        {
+          "name": "Create Job",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"jobTitle\": \"Senior Java Backend Developer\",\r\n  \"educationId\": 4,\r\n  \"sectorId\": 1,\r\n  \"jobRoleId\": 1,\r\n  \"skills\": [\r\n    \"Java\",\r\n    \"Spring Boot\",\r\n    \"PostgreSQL\",\r\n    \"Microservices\"\r\n  ],\r\n  \"openings\": 3,\r\n  \"locationId\": 1,\r\n  \"salary\": \"75000 - 90000\",\r\n  \"currencyId\": 3,\r\n  \"jobTypeId\": 1,\r\n  \"workTypeId\": 1,\r\n  \"collarTypeId\": 1,\r\n  \"experienceLevel\": \"3-5 Years\",\r\n  \"description\": \"Responsible for designing, developing, and maintaining scalable backend services.\",\r\n  \"active\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/admin/jobs?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "jobs"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/admin/jobs/getAllJobs",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "jobs",
+                "getAllJobs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Job By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/admin/jobs/172",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "jobs",
+                "172"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Job",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/admin/jobs/172?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "jobs",
+                "172"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Job",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/admin/jobs/{{jobId}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "jobs",
+                "{{jobId}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search and Filter Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/admin/jobs/search?page=0&size=10&sortBy=id&sortDir=DESC&role={{role}}&email={{email}}",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "admin",
+                "jobs",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "educationId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "sectorId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "jobRoleId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "locationId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "jobTypeId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "countryId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "workTypeId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "collarTypeId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "experienceLevel",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minSalary",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxSalary",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "active",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "id"
+                },
+                {
+                  "key": "sortDir",
+                  "value": "DESC"
+                },
+                {
+                  "key": "role",
+                  "value": "{{role}}"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment Gateway",
+      "item": [
+        {
+          "name": "Create Payment Gateway Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"role\": \"admin\",\n    \"email\": \"admin@gmail.com\",\n    \"instituteEmail\": \"admin@abroadinstitute.com\",\n    \"branchCode\": \"BR001\",\n    \"gatewayName\": \"RAZORPAY-DUMMY\",\n    \"keyId\": \"rzp_test_TG5sLqHZGm94cO\",\n    \"secretKey\": \"hBlxs9J2Nb12in5qq5ZTat5L\",\n    \"bankName\": \"State Bank of India\",\n    \"ifscCode\": \"SBIN0001234\",\n    \"bankBranchName\": \"Pune Main Branch\",\n    \"accountHolderName\": \"Abroad Education Pvt Ltd\",\n    \"branchId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/createAccountForPaymentGateway",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "createAccountForPaymentGateway"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment Gateway Accounts By Branch",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/getAccountsForPaymentGateway?branchCode=BR001&role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "getAccountsForPaymentGateway"
+              ],
+              "query": [
+                {
+                  "key": "branchCode",
+                  "value": "BR001"
+                },
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Payment Gateway Account",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"role\": \"admin\",\n    \"email\": \"admin@gmail.com\",\n    \"id\": 1,\n    \"branchCode\": \"BR001\",\n    \"gatewayName\": \"RAZORPAY-DUMMY\",\n    \"keyId\": \"rzp_test_TG5sLqHZGm94cO\",\n    \"bankName\": \"Bank of Baroda\",\n    \"ifscCode\": \"BOB00012345\",\n    \"bankBranchName\": \"Pune Main Branch\",\n    \"accountHolderName\": \"Abroad Education Pvt Ltd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/updateAccountForPaymentGateway/1",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "updateAccountForPaymentGateway",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Payment Gateway Account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/deleteAccountForPaymentGateway/1?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "deleteAccountForPaymentGateway",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{abroad_admin_URL}}/login",
+          "host": [
+            "{{abroad_admin_URL}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{vault:bearer_token}}",
+        "type": "string"
+      }
+    ]
+  }
+}

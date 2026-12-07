@@ -1,0 +1,1985 @@
+{
+  "info": {
+    "_postman_id": "ac02464e-7947-45a8-8270-117e6dfa46e1",
+    "name": "New Hostel Layer APIs",
+    "description": "Generated from the supplied controller files. Set Hostel_URL to the API base URL without a trailing slash. Requests inherit authentication from collection. Set collection Authorization if your API requires it. DTO/entity bodies are {} placeholders because model field definitions were not supplied.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54335742",
+    "_collection_link": "https://go.postman.co/collection/54335742-ac02464e-7947-45a8-8270-117e6dfa46e1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Staff & Authentication",
+      "item": [
+        {
+          "name": "Staff Login",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/stafflogin",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "stafflogin"
+              ]
+            },
+            "description": "Replace {} with LoginRequest fields."
+          },
+          "response": []
+        },
+        {
+          "name": "Department Login",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/departmentlogin",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "departmentlogin"
+              ]
+            },
+            "description": "Replace {} with LoginRequest fields."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Staff Permissions",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/permissionForStaff?staffEmail={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "permissionForStaff"
+              ],
+              "query": [
+                {
+                  "key": "staffEmail",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Department Permissions",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/permissionForDepartment?departmentEmail={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "permissionForDepartment"
+              ],
+              "query": [
+                {
+                  "key": "departmentEmail",
+                  "value": "{{email}}",
+                  "description": "Department email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Branch Codes By Institute Email",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getBranchCodeByInstituteEmail?instituteEmail={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getBranchCodeByInstituteEmail"
+              ],
+              "query": [
+                {
+                  "key": "instituteEmail",
+                  "value": "{{email}}",
+                  "description": "Institute email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Institute Details",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getInstituteDetails?instituteEmail={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getInstituteDetails"
+              ],
+              "query": [
+                {
+                  "key": "instituteEmail",
+                  "value": "{{email}}",
+                  "description": "Institute email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Branch Address",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getBranchAddress?branchCode={{branchCode}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getBranchAddress"
+              ],
+              "query": [
+                {
+                  "key": "branchCode",
+                  "value": "{{branchCode}}",
+                  "description": "Branch code"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hostel Buildings",
+      "item": [
+        {
+          "name": "Create Hostel Building",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/hostelBuilding/create?role=&email=",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "hostelBuilding",
+                "create"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": ""
+                },
+                {
+                  "key": "email",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hostel Building By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/hostelBuilding/:buildingId?role=&email=",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "hostelBuilding",
+                ":buildingId"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": ""
+                },
+                {
+                  "key": "email",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "buildingId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Hostel Buildings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/hostelBuilding/all?role=branch&email=branchsc@gmail.com",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "hostelBuilding",
+                "all"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "branch"
+                },
+                {
+                  "key": "email",
+                  "value": "branchsc@gmail.com"
+                },
+                {
+                  "key": "branchCode",
+                  "value": "BCH137",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Hostel Building",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/hostelBuilding/update/:buildingId?role=&email=",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "hostelBuilding",
+                "update",
+                ":buildingId"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": ""
+                },
+                {
+                  "key": "email",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "buildingId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Hostel Building",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/hostelBuilding/delete/:buildingId?role=&email=",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "hostelBuilding",
+                "delete",
+                ":buildingId"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": ""
+                },
+                {
+                  "key": "email",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "buildingId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hostel Floors",
+      "item": [
+        {
+          "name": "Create Floor",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/createFloor?role={{role}}&email={{email}}&buildingId={{buildingId}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "createFloor"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "buildingId",
+                  "value": "{{buildingId}}",
+                  "description": "Building ID"
+                }
+              ]
+            },
+            "description": "HostelFloor entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Floor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"id\": 22,\r\n        \"floorNumber\": 1,\r\n        \"hostelBuildingName\": \"\",\r\n        \"active\": true,\r\n        \"createdByEmail\": \"branchsc@gmail.com\",\r\n        \"role\": \"BRANCH\",\r\n        \"branchCode\": \"BCH137\"\r\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/updateFloor/:id/:buildingId?role=branch&email=branchsc@gmail.com",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "updateFloor",
+                ":id",
+                ":buildingId"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "branch",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "branchsc@gmail.com",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "22"
+                },
+                {
+                  "key": "buildingId",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "HostelFloor entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Floors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getAllFloor/:buildingId?role=branch&email=branchsc@gmail.com",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getAllFloor",
+                ":buildingId"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "branch",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "branchsc@gmail.com",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "buildingId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Floor By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getFloorById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getFloorById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Floor",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/deleteFloor/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "deleteFloor",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hostel Rooms",
+      "item": [
+        {
+          "name": "Create Room",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/createRoom?role={{role}}&email={{email}}&floorId={{floorId}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "createRoom"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "floorId",
+                  "value": "{{floorId}}",
+                  "description": "Floor ID"
+                }
+              ]
+            },
+            "description": "HostelRoom entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Room",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/updateRoom/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "updateRoom",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "HostelRoom entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Rooms By Floor",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getRoomsByFloor/{{floorId}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getRoomsByFloor",
+                "{{floorId}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "floorId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Room By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getRoomById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getRoomById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Room",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/deleteRoomById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "deleteRoomById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hostel Beds",
+      "item": [
+        {
+          "name": "Create Bed",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/createBed?role={{role}}&email={{email}}&roomId={{roomId}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "createBed"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "roomId",
+                  "value": "{{roomId}}",
+                  "description": "Room ID"
+                }
+              ]
+            },
+            "description": "HostelBed entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Bed",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/updateBed/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "updateBed",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "HostelBed entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Beds",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getAllBed?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getAllBed"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Bed By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getBedById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getBedById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Bed",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/deleteBedById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "deleteBedById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Beds By Room",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getBedsByRoom?roomId={{roomId}}&role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getBedsByRoom"
+              ],
+              "query": [
+                {
+                  "key": "roomId",
+                  "value": "{{roomId}}",
+                  "description": "Room ID"
+                },
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hostel Sources",
+      "item": [
+        {
+          "name": "Create Source",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/createSource?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "createSource"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            },
+            "description": "HostelSource entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Source",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/updateSource/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "updateSource",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "HostelSource entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Source By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getSourceById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getSourceById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Sources",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getAllSource?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getAllSource"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Source",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/deleteSource/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "deleteSource",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hostel Inquiries",
+      "item": [
+        {
+          "name": "Create Inquiry",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/createInquiry?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "createInquiry"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            },
+            "description": "HostelInquiry entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inquiry By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getInquiryById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getInquiryById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Hostel Inquiries",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/getAllHostelInquiry?role={{role}}&email={{email}}&startDate=&endDate=&timeFrame=&page=0&size=10",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getAllHostelInquiry"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "startDate",
+                  "value": "",
+                  "description": "Optional date YYYY-MM-DD"
+                },
+                {
+                  "key": "endDate",
+                  "value": "",
+                  "description": "Optional date YYYY-MM-DD"
+                },
+                {
+                  "key": "timeFrame",
+                  "value": "",
+                  "description": "Optional time frame"
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Zero-based page"
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Page size"
+                }
+              ]
+            },
+            "description": "HostelInquiryFilterRequest placeholder; dates YYYY-MM-DD."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inquiry",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/updateInquiry/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "updateInquiry",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "HostelInquiry entity placeholder."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inquiry",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/deleteInquiry/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "deleteInquiry",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inquiry Counts For Cards",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getInquiryCountForCards?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getInquiryCountForCards"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inquiry Count By Month And Year",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getInquiryCountByMonthAndYear?role={{role}}&email={{email}}&month=11&year=2026",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getInquiryCountByMonthAndYear"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "month",
+                  "value": "11",
+                  "description": "Month 1-12"
+                },
+                {
+                  "key": "year",
+                  "value": "2026",
+                  "description": "Year"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inquiry Count By Year",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getInquiryCountByYear?role={{role}}&email={{email}}&year=2026",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getInquiryCountByYear"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "year",
+                  "value": "2026",
+                  "description": "Year"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inquiry Count By Source",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getInquiryCountBySource?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getInquiryCountBySource"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inquiry For Registration",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/inquiryForRegistration?id={{id}}&role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "inquiryForRegistration"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{id}}",
+                  "description": "Record ID"
+                },
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hostel Registration",
+      "item": [
+        {
+          "name": "Create Or Update Registration Form",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "data",
+                  "type": "text",
+                  "value": "{}",
+                  "description": "JSON string: HostelRegistrationRequestDTO"
+                },
+                {
+                  "key": "personalPhoto",
+                  "type": "file",
+                  "value": ""
+                },
+                {
+                  "key": "addressProofFile",
+                  "type": "file",
+                  "value": ""
+                },
+                {
+                  "key": "educationProofFile",
+                  "type": "file",
+                  "value": ""
+                },
+                {
+                  "key": "signature",
+                  "type": "file",
+                  "value": ""
+                },
+                {
+                  "key": "parentSignature",
+                  "type": "file",
+                  "value": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/createRegistrationForm?role={{role}}&email={{email}}&inquiryId={{inquiryId}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "createRegistrationForm"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "inquiryId",
+                  "value": "{{inquiryId}}",
+                  "description": "Optional inquiry ID"
+                }
+              ]
+            },
+            "description": "multipart/form-data; data is JSON text; file parts are optional."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Registration Form By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Hostel_URL}}/getRegistrationFormById/{{id}}?role={{role}}&email={{email}}",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getRegistrationFormById",
+                "{{id}}"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Registration Forms",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Hostel_URL}}/getRegistrationForms?role={{role}}&email={{email}}&page=0&size=10&dateRange=&startDate=&endDate=",
+              "host": [
+                "{{Hostel_URL}}"
+              ],
+              "path": [
+                "getRegistrationForms"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "{{role}}",
+                  "description": "Staff role"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "description": "Staff email"
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Zero-based page"
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Page size"
+                },
+                {
+                  "key": "dateRange",
+                  "value": "",
+                  "description": "Optional date range"
+                },
+                {
+                  "key": "startDate",
+                  "value": "",
+                  "description": "Optional date YYYY-MM-DD"
+                },
+                {
+                  "key": "endDate",
+                  "value": "",
+                  "description": "Optional date YYYY-MM-DD"
+                }
+              ]
+            },
+            "description": "Optional HostelRegistrationFilterRequest body; dates YYYY-MM-DD."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{vault:bearer_token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
