@@ -358,6 +358,9 @@
         {
           "name": "Get Abroad Plan By ID",
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -393,7 +396,7 @@
           "name": "Get All Abroad Plans",
           "request": {
             "auth": {
-              "type": "inherit"
+              "type": "noauth"
             },
             "method": "GET",
             "header": [],
@@ -496,7 +499,7 @@
           "name": "Get Abroad Plan By Name",
           "request": {
             "auth": {
-              "type": "inherit"
+              "type": "noauth"
             },
             "method": "GET",
             "header": [],
@@ -523,24 +526,23 @@
           "name": "Get Plan Data",
           "request": {
             "auth": {
-              "type": "inherit"
+              "type": "noauth"
             },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{abroad_URL}}/getAbroadPlan/{{planId}}",
+              "raw": "{{abroad_URL}}/getAbroadPlan/:planId",
               "host": [
                 "{{abroad_URL}}"
               ],
               "path": [
                 "getAbroadPlan",
-                "{{planId}}"
+                ":planId"
               ],
               "variable": [
                 {
                   "key": "planId",
-                  "value": "1",
-                  "description": "planId path parameter"
+                  "value": "3"
                 }
               ]
             }
@@ -930,7 +932,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"id\": 173,\r\n    \"formType\": \"COUNSELLING\",\r\n    \"name\": \"Siddhesh Swadhin Khatavkar\",\r\n    \"email\": \"sidkhatavkar607@gmail.com\",\r\n    \"phoneNumber\": \"07823724576\",\r\n    \"continentId\": 1,\r\n    \"continentName\": \"Europe\",\r\n    \"courseId\": 13,\r\n    \"courseName\": \"BBA\",\r\n    \"status\": \"NEW\",\r\n    \"visitPurpose\": \"JOB\",\r\n    \"createdByEmail\": null,\r\n    \"role\": null,\r\n    \"branchCode\": null\r\n}",
+              "raw": "{\r\n    \"id\": 173,\r\n    \"formType\": \"COUNSELLING\",\r\n    \"name\": \"Siddhesh Swadhin Khatavkar\",\r\n    \"email\": \"sidkhatavkar607@gmail.com\",\r\n    \"phoneNumber\": \"07823724576\",\r\n    \"continentId\": 1,\r\n    \"continentName\": \"Europe\",\r\n    \"courseId\": 13,\r\n    \"courseName\": \"BBA\",\r\n    \"status\": \"NEW\",\r\n    \"visitPurpose\": \"JOB\",\r\n    \"remark\":\"newTest\",\r\n    \"createdByEmail\": null,\r\n    \"role\": null,\r\n    \"branchCode\": null\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -955,12 +957,22 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{abroad_URL}}/form-submission",
+              "raw": "{{abroad_URL}}/form-submission?role=admin&email=admin@gmail.com",
               "host": [
                 "{{abroad_URL}}"
               ],
               "path": [
                 "form-submission"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
               ]
             }
           },
@@ -1013,7 +1025,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{}",
+              "raw": "{\r\n    \"id\": 173,\r\n    \"formType\": \"COUNSELLING\",\r\n    \"name\": \"Siddhesh Swadhin Khatavkar\",\r\n    \"email\": \"sidkhatavkar607@gmail.com\",\r\n    \"phoneNumber\": \"07823724576\",\r\n    \"continentId\": 1,\r\n    \"continentName\": \"Europe\",\r\n    \"courseId\": 13,\r\n    \"courseName\": \"BBA\",\r\n    \"status\": \"NEW\",\r\n    \"visitPurpose\": \"JOB\",\r\n    \"remark\":\"AbraKaDabra\",\r\n    \"createdByEmail\": null,\r\n    \"role\": null,\r\n    \"branchCode\": null\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1021,13 +1033,29 @@
               }
             },
             "url": {
-              "raw": "{{abroad_URL}}/form-submission/{{submissionId}}",
+              "raw": "{{abroad_URL}}/form-submission/:submissionId?role=admin&email=admin@gmail.com",
               "host": [
                 "{{abroad_URL}}"
               ],
               "path": [
                 "form-submission",
-                "{{submissionId}}"
+                ":submissionId"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "submissionId",
+                  "value": "397"
+                }
               ]
             }
           },
@@ -1299,7 +1327,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{}",
+              "raw": "    {\r\n        \"id\": 1,\r\n        \"jobTitle\": \"Data Entry Operator.\",\r\n        \"educationId\": 7,\r\n        \"educationName\": \"Certifications & Training\",\r\n        \"sectorId\": 2,\r\n        \"sectorName\": \"Ware House/Logistics/Supply Chain\",\r\n        \"jobRoleId\": 2,\r\n        \"jobRoleName\": \"Data Entry Operator\",\r\n        \"skills\": [\r\n            \"data\",\r\n            \"excel\"\r\n        ],\r\n        \"openings\": 10,\r\n        \"locationId\": 1,\r\n        \"locationName\": \"Luxembourg City\",\r\n        \"countryId\": 4,\r\n        \"countryName\": \"Luxumburg\",\r\n        \"salary\": \"₹4,50,063 – ₹4,57,528 Per Months\",\r\n        \"currencyId\": 1,\r\n        \"currencyName\": \"INR\",\r\n        \"jobTypeId\": 3,\r\n        \"jobTypeName\": \"Contract\",\r\n        \"workTypeId\": 1,\r\n        \"workTypeName\": \"On-Site\",\r\n        \"collarTypeId\": 2,\r\n        \"collarTypeName\": \"Blue Collar\",\r\n        \"companyId\": 1,\r\n        \"companyName\": null,\r\n        \"jobApplyLink\": \"abc.com/apply\",\r\n        \"experienceLevel\": \"2-4 years\",\r\n        \"description\": \"€4,220\\t€4,290 Per Months\\n Monthly Salary (INR) : ₹4,50,063 – ₹4,57,528\\nAge                                 : 20-45 Years \\nProcess Time                : 6-8 Months\\nFood & Accomdation : Free\",\r\n        \"active\": true\r\n    }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1307,14 +1335,14 @@
               }
             },
             "url": {
-              "raw": "{{abroad_URL}}/admin/jobs/172?role=admin&email=admin@gmail.com",
+              "raw": "{{abroad_URL}}/admin/jobs/1?role=admin&email=admin@gmail.com",
               "host": [
                 "{{abroad_URL}}"
               ],
               "path": [
                 "admin",
                 "jobs",
-                "172"
+                "1"
               ],
               "query": [
                 {
@@ -1508,10 +1536,13 @@
         {
           "name": "Get Payment Gateway Accounts By Branch",
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{abroad_URL}}/getAccountsForPaymentGateway?branchCode=BR001&role=admin&email=admin@gmail.com",
+              "raw": "{{abroad_URL}}/getAccountsForPaymentGateway",
               "host": [
                 "{{abroad_URL}}"
               ],
@@ -1521,15 +1552,18 @@
               "query": [
                 {
                   "key": "branchCode",
-                  "value": "BR001"
+                  "value": "BR001",
+                  "disabled": true
                 },
                 {
                   "key": "role",
-                  "value": "admin"
+                  "value": "admin",
+                  "disabled": true
                 },
                 {
                   "key": "email",
-                  "value": "admin@gmail.com"
+                  "value": "admin@gmail.com",
+                  "disabled": true
                 }
               ]
             }
@@ -1581,6 +1615,527 @@
               "path": [
                 "deleteAccountForPaymentGateway",
                 "1"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "item": [
+        {
+          "name": "Save Payment",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"order_example123\",\n  \"paymentId\": \"pay_example123\",\n  \"signature\": \"sample_signature\",\n  \"amount\": 500,\n  \"currency\": \"INR\",\n  \"paymentStatus\": \"SUCCESS\"\n}"
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/api/payments",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Razorpay Order",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1500.50,\n  \"paymentMode\": \"UPI\",\n  \"transactionId\": \"TXN123456789\",\n  \"paymentStatus\": \"PENDING\",\n  \"mobileNo\": \"9876543210\",\n  \"userId\": 1,\n  \"orderId\": \"order_Nx12abcDEF34gh\",\n  \"paymentId\": \"pay_Nx12abcDEF34gh\",\n  \"signature\": \"9ef4dffbfd84f1318f6739a3ce19f9d85851857ae648f114332d8401e0949a3d\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/api/payments/create-order",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "create-order"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Razorpay Payment",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1500.50,\n  \"paymentMode\": \"UPI\",\n  \"transactionId\": \"TXN123456789\",\n  \"paymentStatus\": \"PENDING\",\n  \"mobileNo\": \"9876543210\",\n  \"userId\": 1,\n  \"orderId\": \"order_Nx12abcDEF34gh\",\n  \"paymentId\": \"pay_Nx12abcDEF34gh\",\n  \"signature\": \"9ef4dffbfd84f1318f6739a3ce19f9d85851857ae648f114332d8401e0949a3d\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/api/payments/verify",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "verify"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Payments",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/api/payments?role=ADMIN&email=admin@example.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/api/payments/1?role=ADMIN&email=admin@example.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Payment",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500,\n  \"currency\": \"INR\",\n  \"paymentStatus\": \"SUCCESS\"\n}"
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/api/payments/1?role=ADMIN&email=admin@example.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Payment",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/api/payments/1?role=ADMIN&email=admin@example.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Job Company",
+      "item": [
+        {
+          "name": "Create Job Company",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "role",
+                  "value": "admin",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "requestJson",
+                  "value": "{\n  \"name\": \"ABC Technologies\",\n  \"information\": \"IT recruitment company\",\n  \"officialWebsiteLink\": \"https://www.example.com\"\n}",
+                  "type": "text"
+                },
+                {
+                  "key": "company-logo",
+                  "type": "file",
+                  "src": [
+                    "",
+                    "/C:/Users/Raj/Pictures/4.jpg"
+                  ],
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/api/job-settings/job-company",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "job-settings",
+                "job-company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Job Company",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "role",
+                  "value": "ADMIN",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "requestJson",
+                  "value": "{\n  \"name\": \"ABC Technologies-2\",\n  \"information\": \"IT recruitment company\",\n  \"officialWebsiteLink\": \"https://www.example.com\",\n  \"companyLogoImg\":\"https://d2ae418ok1z2jw.cloudfront.net/abroad-sys/doct/ca015a8c-780d-433b-8c57-c44f6d3524e9-5.jpg\"\n}",
+                  "type": "text"
+                },
+                {
+                  "key": "company-logo",
+                  "type": "file",
+                  "src": [
+                    "",
+                    "/C:/Users/Raj/Pictures/5.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/api/job-settings/job-company/1",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "job-settings",
+                "job-company",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "r",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Job Company By ID",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/api/job-settings/job-company/1?role=ADMIN&email=admin@example.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "job-settings",
+                "job-company",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Job Companies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/api/job-settings/job-company?role=ADMIN&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "job-settings",
+                "job-company"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Job Company",
+          "request": {
+            "auth": {
+              "type": "inherit"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/api/job-settings/job-company/1?role=ADMIN&email=admin@example.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "job-settings",
+                "job-company",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Marquee",
+      "item": [
+        {
+          "name": "Get Marquee",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{abroad_URL}}/api/marquee?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "marquee"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "admin"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Marquee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"Welcome to Abroad! Explore the latest job opportunities.| Seminar is on upcoming saturday 12th Dec 2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{abroad_URL}}/api/marquee?role=admin&email=admin@gmail.com",
+              "host": [
+                "{{abroad_URL}}"
+              ],
+              "path": [
+                "api",
+                "marquee"
               ],
               "query": [
                 {
